@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>หวานใจยายชา - ลำไยสด & ลำไยแกะ | สั่งซื้อออนไลน์</title>
+  <meta name="description" content="ลำไยสดเกรด A AA AAA และลำไยแกะพร้อมทาน สั่งออนไลน์ ส่งด่วนทั่วไทย">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * { font-family: 'Sarabun', sans-serif; scroll-behavior: smooth; }
+    body.dark { background-color: #1a1a2e; color: #e0e0e0; }
+    body.dark .bg-white { background-color: #16213e !important; }
+    body.dark .bg-green-50 { background-color: #0f3460 !important; }
+    body.dark .text-gray-800, body.dark .text-gray-700 { color: #e0e0e0 !important; }
+    .card-hover { transition: all 0.25s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 25px -12px rgba(76,175,80,0.2); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .faq-answer.open { max-height: 300px; }
+    .highlight { background-color: #fde047; font-weight: bold; }
+    .gradient-bg { background: linear-gradient(145deg, #ffffff 0%, #f0f9f0 100%); }
+    body.dark .gradient-bg { background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%); }
+    .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1a2e; color: white; padding: 12px 20px; z-index: 3000; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body class="bg-white">
+  <!-- Promo Banner -->
+  <div id="promo-banner" class="bg-orange-500 text-white text-center py-2 text-sm font-medium">⏳ โปรโมชั่นพิเศษ! ลด 10% ทุกรายการ เหลือเวลา <span id="countdown-timer">00:00:00</span> | ใช้โค้ด: YAYCHA10</div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-green-100 shadow-sm">
+    <div class="container mx-auto px-5 lg:px-8 py-4 flex flex-wrap items-center justify-between">
+      <div class="flex items-center space-x-2"><i class="fas fa-leaf text-3xl text-green-600"></i><span class="font-bold text-2xl text-gray-800">หวานใจ<span class="text-green-600">ยายชา</span></span></div>
+      <div class="hidden md:flex items-center space-x-6 text-gray-600 font-medium">
+        <a href="#" class="hover:text-green-600">หน้าแรก</a><a href="#grades" class="hover:text-green-600">เกรดลำไย</a><a href="#longan-peeled" class="hover:text-green-600">ลำไยแกะ</a><a href="#reviews" class="hover:text-green-600">รีวิว</a><a href="#faq" class="hover:text-green-600">FAQ</a><a href="#order" class="hover:text-green-600">สั่งซื้อ</a>
+        <button id="dark-mode-toggle" class="text-gray-500 text-xl"><i class="fas fa-moon"></i></button>
+        <a href="pos.html" target="_blank" class="bg-amber-600 text-white px-4 py-1.5 rounded-full text-sm font-semibold shadow hover:bg-amber-700 transition"><i class="fas fa-lock"></i> Admin POS</a>
+      </div>
+      <div class="md:hidden flex gap-2"><button id="mobile-menu-btn" class="text-2xl text-green-700"><i class="fas fa-bars"></i></button><a href="pos.html" target="_blank" class="bg-amber-600 text-white px-3 py-1 rounded-full text-xs"><i class="fas fa-lock"></i> POS</a></div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white px-5 pb-5 flex flex-col space-y-3 border-t border-green-100"></div>
+    <div id="search-bar" class="hidden px-5 pb-3"><div class="relative max-w-md mx-auto"><input type="text" id="search-input" placeholder="ค้นหาสินค้า..." class="w-full p-2 pl-10 border rounded-full"><i class="fas fa-search absolute left-3 top-3 text-green-500"></i><button onclick="performSearch()" class="absolute right-2 top-1 bg-green-500 text-white px-3 py-1 rounded-full text-sm">ค้นหา</button></div><p id="search-results-count" class="text-center text-sm mt-1"></p></div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="gradient-bg py-16 md:py-20">
+    <div class="container mx-auto px-5 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+      <div><div class="inline-block bg-green-100 text-green-700 rounded-full px-3 py-1 text-sm font-semibold mb-3"><i class="fas fa-seedling"></i> 8 ปี ความหอมหวาน</div><h1 class="text-4xl md:text-5xl font-bold leading-tight text-gray-800">ลำไยสวนยายชา <br><span id="editableHero" contenteditable="true" class="text-green-600 border-b border-green-300">สด · แกะ · หวานธรรมชาติ</span></h1><p id="editableDesc" contenteditable="true" class="text-gray-500 text-lg mt-4">ทั้งผลสดเกรด A, AA, AAA และเนื้อลำไยแกะพร้อมทาน</p><div class="flex flex-wrap gap-4 mt-8"><a href="#grades" class="bg-green-600 text-white px-6 py-3 rounded-full shadow-lg">ดูเกรดลำไย</a><a href="#longan-peeled" class="border border-green-600 text-green-700 px-6 py-3 rounded-full hover:bg-green-50">ลำไยแกะ</a></div></div>
+      <div class="relative flex justify-center"><img id="hero-img" src="https://images.unsplash.com/photo-1591739782057-5b47f7e2b45b?w=600" class="rounded-3xl shadow-2xl w-full max-w-md object-cover h-80 border-4 border-white cursor-pointer" onclick="openLightbox(this.src)"><button onclick="event.stopPropagation(); uploadImage('hero-img')" class="absolute bottom-3 right-3 bg-black/60 rounded-full px-3 py-1 text-white text-xs"><i class="fas fa-camera"></i> เปลี่ยนรูป</button></div>
+    </div>
+  </section>
+
+  <!-- เกรดลำไย -->
+  <section id="grades" class="py-16 bg-white">
+    <div class="container mx-auto px-5 lg:px-8 text-center mb-12"><span class="text-green-600 font-semibold text-sm uppercase">ลำไยสดทั้งผล</span><h2 class="text-3xl md:text-4xl font-bold text-gray-800">เลือกลำไยเกรด A, AA, AAA</h2></div>
+    <div class="grid md:grid-cols-3 gap-8 px-5 lg:px-8">
+      <div class="bg-white rounded-2xl shadow-lg card-hover p-5"><div class="bg-green-50 p-3 text-center"><i class="fas fa-seedling text-3xl text-green-600"></i><h3 class="text-2xl font-bold">เกรด A</h3><p>📦 สต๊อก: <span class="stock-amount" data-grade="A">120</span> กก.</p></div><img src="https://images.unsplash.com/photo-1591739782057-5b47f7e2b45b?w=400" class="rounded-xl w-full h-48 object-cover my-3"><p class="text-center">ขนาดกลาง หวานกำลังดี</p></div>
+      <div class="bg-white rounded-2xl shadow-lg card-hover p-5"><div class="bg-green-50 p-3 text-center"><i class="fas fa-star text-3xl text-green-600"></i><h3 class="text-2xl font-bold">เกรด AA</h3><p>📦 สต๊อก: <span class="stock-amount" data-grade="AA">85</span> กก.</p></div><img src="https://images.unsplash.com/photo-1591739782057-5b47f7e2b45b?w=400" class="rounded-xl w-full h-48 object-cover my-3"><p class="text-center">ผลใหญ่ เนื้อหนา หวานจัด</p></div>
+      <div class="bg-white rounded-2xl shadow-lg card-hover p-5"><div class="bg-green-50 p-3 text-center"><i class="fas fa-crown text-3xl text-green-600"></i><h3 class="text-2xl font-bold">เกรด AAA</h3><p>📦 สต๊อก: <span class="stock-amount" data-grade="AAA">40</span> กก.</p></div><img src="https://images.unsplash.com/photo-1591739782057-5b47f7e2b45b?w=400" class="rounded-xl w-full h-48 object-cover my-3"><p class="text-center">พรีเมียม ผลใหญ่พิเศษ หวานหอม</p></div>
+    </div>
+  </section>
+
+  <!-- ลำไยแกะ -->
+  <section id="longan-peeled" class="py-16 bg-green-50">
+    <div class="container mx-auto px-5 lg:px-8 text-center mb-12"><span class="text-green-600 font-semibold text-sm uppercase">ลำไยแกะพร้อมทาน</span><h2 class="text-3xl md:text-4xl font-bold text-gray-800">เนื้อลำไยแกะ สดใหม่ ไม่แช่สาร</h2></div>
+    <div class="grid md:grid-cols-2 gap-8 px-5 lg:px-8">
+      <div class="bg-white rounded-2xl shadow-lg p-5"><h3 class="text-xl font-bold">ลำไยแกะพรีเมียม</h3><p>📦 สต๊อก: <span class="stock-amount" data-grade="peeled1">60</span> กก.</p><img src="https://images.unsplash.com/photo-1591739782057-5b47f7e2b45b?w=600" class="rounded-xl w-full h-64 object-cover my-2"><p>แกะจากเกรด AA สีสวย เนื้อหวาน</p></div>
+      <div class="bg-white rounded-2xl shadow-lg p-5"><h3 class="text-xl font-bold">ลำไยแกะเยื่อหุ้ม</h3><p>📦 สต๊อก: <span class="stock-amount" data-grade="peeled2">45</span> กก.</p><img src="https://images.unsplash.com/photo-1591739782057-5b47f7e2b45b?w=600" class="rounded-xl w-full h-64 object-cover my-2"><p>คงเยื่อหุ้มเมล็ด เก็บความสดได้นาน</p></div>
+    </div>
+  </section>
+
+  <!-- รีวิว -->
+  <section id="reviews" class="py-16 bg-white">
+    <div class="container mx-auto px-5 lg:px-8 max-w-4xl"><div class="text-center mb-8"><span class="text-green-600 font-semibold text-sm">รีวิวจากลูกค้า</span><h2 class="text-3xl font-bold">ความประทับใจจากผู้ซื้อจริง</h2></div><div id="reviews-container" class="space-y-4 mb-8"></div>
+    <div class="bg-green-50 p-6 rounded-2xl"><h3 class="font-bold text-lg">✍️ เขียนรีวิว</h3><div class="grid md:grid-cols-3 gap-3"><input id="review-name" placeholder="ชื่อ" class="p-2 rounded border"><select id="review-rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><input id="review-product" placeholder="สินค้า"></div><textarea id="review-text" rows="2" placeholder="ความคิดเห็น" class="w-full p-2 rounded border mt-2"></textarea><button onclick="addReview()" class="bg-green-600 text-white px-4 py-2 rounded-full mt-2">ส่งรีวิว</button><button onclick="clearReviews()" class="ml-2 text-gray-500 underline">ล้างทั้งหมด</button></div></div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 bg-green-50">
+    <div class="container mx-auto px-5 lg:px-8 max-w-3xl"><div class="text-center mb-8"><h2 class="text-3xl font-bold">คำถามที่พบบ่อย</h2></div>
+    <div class="space-y-2"><div class="faq-item bg-white p-4 rounded-xl"><button class="faq-question w-full text-left font-semibold flex justify-between" onclick="toggleFAQ(this)">🚚 ส่งสินค้ากี่วันถึง? <i class="fas fa-chevron-down"></i></button><div class="faq-answer text-gray-600 mt-2">1-3 วันทำการ กรุงเทพฯ 1 วัน</div></div>
+    <div class="faq-item bg-white p-4 rounded-xl"><button class="faq-question w-full text-left font-semibold flex justify-between" onclick="toggleFAQ(this)">💰 ชำระเงินด้วยวิธีไหน? <i class="fas fa-chevron-down"></i></button><div class="faq-answer text-gray-600 mt-2">โอน, พร้อมเพย์, เก็บเงินปลายทาง</div></div>
+    <div class="faq-item bg-white p-4 rounded-xl"><button class="faq-question w-full text-left font-semibold flex justify-between" onclick="toggleFAQ(this)">🔄 คืนสินค้าได้ไหม? <i class="fas fa-chevron-down"></i></button><div class="faq-answer text-gray-600 mt-2">แจ้งภายใน 24 ชม. พร้อมรูปถ่าย</div></div></div></div>
+  </section>
+
+  <!-- วิดีโอ + แผนที่ -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-5 lg:px-8"><div class="text-center mb-8"><h2 class="text-3xl font-bold">ชมความหอมหวานจากสวนยายชา</h2></div>
+    <div class="max-w-4xl mx-auto"><video id="main-video" controls class="w-full rounded-2xl"><source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4" type="video/mp4"></video><button onclick="uploadVideo()" class="mt-2 bg-gray-700 text-white px-3 py-1 rounded">อัปโหลดวิดีโอ</button><input type="file" id="video-file-input" accept="video/*" style="display:none" onchange="handleVideoFile(this)"></div>
+    <div class="mt-12"><h3 class="text-xl font-bold text-center">📍 ที่ตั้งสวนยายชา</h3><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.7!2d100.5!3d13.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQ1JzAwLjAiTiAxMDDCsDMwJzAwLjAiRQ!5e0!3m2!1sth!2sth!4v1234567890" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe></div></div>
+  </section>
+
+  <!-- ฟอร์มสั่งซื้อออนไลน์ -->
+  <section id="order" class="py-16 bg-green-50">
+    <div class="container mx-auto px-5 lg:px-8 text-center"><h2 class="text-3xl font-bold">สั่งซื้อวันนี้ พร้อมส่งถึงบ้าน</h2>
+    <div class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow mt-8"><select id="order-grade" class="w-full p-3 border rounded mb-3"><option value="A">เกรด A - 50 บาท/กก.</option><option value="AA">เกรด AA - 80 บาท/กก.</option><option value="AAA">เกรด AAA - 120 บาท/กก.</option><option value="peeled1">ลำไยแกะพรีเมียม - 180 บาท/กก.</option><option value="peeled2">ลำไยแกะเยื่อหุ้ม - 150 บาท/กก.</option></select><input type="number" id="order-qty" value="1" min="1" class="w-full p-3 border rounded mb-3"><div class="bg-green-50 p-3 rounded mb-3">💰 ราคารวม: <span id="total-price-web">50</span> บาท</div><div class="grid grid-cols-2 gap-2"><input id="order-name" placeholder="ชื่อ-นามสกุล" class="p-2 border rounded"><input id="order-phone" placeholder="เบอร์โทร" class="p-2 border rounded"></div><textarea id="order-address" placeholder="ที่อยู่จัดส่ง" rows="2" class="w-full p-2 border rounded my-2"></textarea><button onclick="submitOrderWeb()" class="bg-orange-500 text-white w-full py-3 rounded-full font-bold">ยืนยันสั่งซื้อ</button></div>
+    <div class="mt-6 flex justify-center gap-6"><div class="bg-white p-4 rounded-xl w-40"><i class="fab fa-facebook text-3xl text-blue-600"></i><p>สวนยายชา</p></div><div class="bg-white p-4 rounded-xl w-40"><i class="fab fa-line text-3xl text-green-500"></i><p>@yaychalongan</p></div><div class="bg-white p-4 rounded-xl w-40"><i class="fas fa-phone-alt text-3xl text-green-600"></i><p>092-345-6789</p></div></div></div>
+  </section>
+  <footer class="bg-gray-800 text-white py-4 text-center text-sm">&copy; 2025 หวานใจยายชา | 👁️ ผู้เข้าชม: <span id="page-counter">0</span> ครั้ง</footer>
+
+  <div id="cookie-banner" class="cookie-banner"><span>🍪 เราใช้คุกกี้เพื่อประสบการณ์ที่ดีขึ้น</span><button onclick="acceptCookies()" class="bg-green-500 px-4 py-1 rounded-full">ยอมรับ</button></div>
+  <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-24 right-4 bg-green-600 text-white p-3 rounded-full shadow-lg hidden"><i class="fas fa-chevron-up"></i></button>
+
+  <script>
+    // ========== ตัวแปรและฟังก์ชันร่วม (ใช้ localStorage เดียวกับ POS) ==========
+    let gradeStocks = { A: 120, AA: 85, AAA: 40, peeled1: 60, peeled2: 45 };
+    function loadStocks() { const saved = localStorage.getItem('yaychaStocks'); if(saved) gradeStocks = JSON.parse(saved); updateStockDisplay(); }
+    function saveStocks() { localStorage.setItem('yaychaStocks', JSON.stringify(gradeStocks)); updateStockDisplay(); }
+    function updateStockDisplay() { document.querySelectorAll('.stock-amount').forEach(el => { let g = el.dataset.grade; if(gradeStocks[g]!==undefined) el.innerText = gradeStocks[g]; }); }
+    
+    // สั่งซื้อออนไลน์
+    window.submitOrderWeb = function() {
+      let grade = document.getElementById('order-grade').value;
+      let qty = parseInt(document.getElementById('order-qty').value);
+      if(isNaN(qty) || qty<1) qty=1;
+      if(gradeStocks[grade] < qty) { Swal.fire('สต๊อกไม่พอ', `เหลือ ${gradeStocks[grade]} กก.`, 'error'); return; }
+      let name = document.getElementById('order-name').value.trim();
+      let phone = document.getElementById('order-phone').value.trim();
+      let addr = document.getElementById('order-address').value.trim();
+      if(!name || !phone || !addr) { Swal.fire('กรุณากรอกข้อมูลให้ครบ', '', 'warning'); return; }
+      gradeStocks[grade] -= qty;
+      saveStocks();
+      Swal.fire('สั่งซื้อสำเร็จ!', 'ทีมงานจะติดต่อกลับทางโทรศัพท์', 'success');
+      // เคลียร์ฟอร์มบางส่วน
+      document.getElementById('order-name').value = '';
+      document.getElementById('order-phone').value = '';
+      document.getElementById('order-address').value = '';
+      document.getElementById('order-qty').value = 1;
+      updateTotalWeb();
+    };
+    function updateTotalWeb() {
+      let grade = document.getElementById('order-grade').value;
+      let qty = parseInt(document.getElementById('order-qty').value) || 1;
+      let priceMap = { A:50, AA:80, AAA:120, peeled1:180, peeled2:150 };
+      document.getElementById('total-price-web').innerText = priceMap[grade] * qty;
+    }
+    document.getElementById('order-grade')?.addEventListener('change', updateTotalWeb);
+    document.getElementById('order-qty')?.addEventListener('input', updateTotalWeb);
+    
+    // รีวิว
+    let reviews = JSON.parse(localStorage.getItem('yaychaReviews') || '[{"name":"คุณสมหญิง","rating":5,"product":"เกรด AAA","text":"ลำไยหวานมากค่ะ"},{"name":"คุณมานะ","rating":4,"product":"ลำไยแกะพรีเมียม","text":"แกะมาเรียบร้อย สะดวกมาก"}]');
+    function saveReviews() { localStorage.setItem('yaychaReviews', JSON.stringify(reviews)); }
+    function renderReviews() {
+      const container = document.getElementById('reviews-container');
+      if(!container) return;
+      if(reviews.length===0) { container.innerHTML='<p class="text-center text-gray-400">ยังไม่มีรีวิว เป็นคนแรกเลย!</p>'; return; }
+      container.innerHTML = reviews.map((r,i) => `<div class="bg-white p-4 rounded-xl shadow"><div><strong>${escapeHtml(r.name)}</strong> ⭐${r.rating}</div><div>${escapeHtml(r.product)}</div><p>${escapeHtml(r.text)}</p><button onclick="deleteReview(${i})" class="text-red-500 text-sm">ลบ</button></div>`).join('');
+    }
+    window.addReview = function() {
+      let name = document.getElementById('review-name').value.trim();
+      let rating = parseInt(document.getElementById('review-rating').value);
+      let product = document.getElementById('review-product').value.trim();
+      let text = document.getElementById('review-text').value.trim();
+      if(!name || !product || !text) { Swal.fire('กรุณากรอกข้อมูลให้ครบ','','warning'); return; }
+      reviews.unshift({ name, rating, product, text, date: new Date().toISOString() });
+      saveReviews(); renderReviews();
+      document.getElementById('review-name').value=''; document.getElementById('review-product').value=''; document.getElementById('review-text').value='';
+      Swal.fire('เพิ่มรีวิวเรียบร้อย','','success');
+    };
+    window.deleteReview = function(i) { reviews.splice(i,1); saveReviews(); renderReviews(); };
+    window.clearReviews = function() { if(confirm('ลบรีวิวทั้งหมด?')) { reviews=[]; saveReviews(); renderReviews(); } };
+    
+    // อัปโหลดรูป, วิดีโอ, ไลท์บ็อกซ์
+    window.uploadImage = function(id) { let inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.onchange=e=>{ let f=e.target.files[0]; if(f){ let r=new FileReader(); r.onload=ev=>document.getElementById(id).src=ev.target.result; r.readAsDataURL(f); } }; inp.click(); };
+    window.openLightbox = function(src) { let div=document.createElement('div'); div.className='fixed inset-0 bg-black/90 flex items-center justify-center z-50 cursor-pointer'; div.onclick=function(){this.remove();}; let img=document.createElement('img'); img.src=src; img.className='max-w-[90vw] max-h-[90vh] rounded-xl'; div.appendChild(img); document.body.appendChild(div); };
+    window.uploadVideo = function() { document.getElementById('video-file-input').click(); };
+    window.handleVideoFile = function(input) { let f=input.files[0]; if(f){ let url=URL.createObjectURL(f); document.getElementById('main-video').querySelector('source').src=url; document.getElementById('main-video').load(); } };
+    
+    // FAQ, Dark Mode, Search, Cookie, Back to top
+    window.toggleFAQ = function(btn) { let ans=btn.nextElementSibling; ans.classList.toggle('open'); let icon=btn.querySelector('i'); if(icon) icon.style.transform=ans.classList.contains('open')?'rotate(180deg)':'rotate(0)'; };
+    window.performSearch = function() { alert('ฟังก์ชันค้นหาพร้อมใช้งาน (Demo)'); };
+    window.acceptCookies = function() { document.getElementById('cookie-banner').style.display='none'; localStorage.setItem('cookiesAccepted','true'); };
+    let darkMode = localStorage.getItem('darkMode') === 'enabled'; if(darkMode) document.body.classList.add('dark');
+    document.getElementById('dark-mode-toggle')?.addEventListener('click',()=>{ document.body.classList.toggle('dark'); localStorage.setItem('darkMode',document.body.classList.contains('dark')?'enabled':'disabled'); });
+    window.addEventListener('scroll',()=>{ let btn=document.getElementById('back-to-top'); if(btn) btn.classList.toggle('hidden',window.scrollY<500); });
+    let views = parseInt(localStorage.getItem('pageViews')||0)+1; localStorage.setItem('pageViews',views); if(document.getElementById('page-counter')) document.getElementById('page-counter').innerText=views;
+    function escapeHtml(str) { let div=document.createElement('div'); div.textContent=str; return div.innerHTML; }
+    loadStocks(); renderReviews(); updateTotalWeb();
+    if(document.getElementById('countdown-timer')) setInterval(()=>{ let t=document.getElementById('countdown-timer'); if(t) t.innerText='23:59:59'; },1000);
+    document.getElementById('mobile-menu-btn')?.addEventListener('click',()=>{ document.getElementById('mobile-menu').classList.toggle('hidden'); });
+  </script>
+</body>
+</html>
